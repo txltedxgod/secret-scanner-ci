@@ -1,4 +1,5 @@
 from fastapi.testclient import TestClient
+
 from scanner.api import app
 
 client = TestClient(app)

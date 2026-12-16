@@ -2,13 +2,13 @@
 Git Diff and File System Scanner for CI and Pre-commit Hooks.
 """
 
-from dataclasses import dataclass
 import os
-from pathlib import Path
 import re
-from typing import Any, Dict, List, Optional
-from scanner.engine import SecretScanner
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
 
+from scanner.engine import SecretScanner
 
 DEFAULT_IGNORE_DIRS = {
     ".git",
@@ -41,7 +41,7 @@ class DiffFinding:
     matched: str
     entropy: float
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return {
             "file_path": self.file_path,
             "line_number": self.line_number,
@@ -53,13 +53,13 @@ class DiffFinding:
 
 
 def scan_unified_diff(
-    diff_text: str, scanner: Optional[SecretScanner] = None
-) -> List[Dict[str, Any]]:
+    diff_text: str, scanner: SecretScanner | None = None
+) -> list[dict[str, Any]]:
     """
     Scan added lines within a unified Git diff.
     """
     sc = scanner or SecretScanner()
-    findings: List[Dict[str, Any]] = []
+    findings: list[dict[str, Any]] = []
 
     current_file = "unknown"
     current_line = 0
@@ -100,14 +100,14 @@ def scan_unified_diff(
 
 def scan_directory(
     root_path: str,
-    scanner: Optional[SecretScanner] = None,
+    scanner: SecretScanner | None = None,
     max_file_size_bytes: int = 2 * 1024 * 1024,
-) -> List[Dict[str, Any]]:
+) -> list[dict[str, Any]]:
     """
     Recursively scans files in root_path skipping ignored dirs and binaries.
     """
     sc = scanner or SecretScanner()
-    all_findings: List[Dict[str, Any]] = []
+    all_findings: list[dict[str, Any]] = []
     root = Path(root_path)
 
     for dirpath, dirnames, filenames in os.walk(root):
@@ -139,7 +139,7 @@ def scan_directory(
                         "matched": f["matched"],
                         "entropy": f["entropy"],
                     })
-            except Exception:
+            except OSError:
                 continue
 
     return all_findings

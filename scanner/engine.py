@@ -4,18 +4,17 @@ Combines regex signature matching, Shannon entropy analysis, line mapping,
 and false-positive filtering.
 """
 
-from dataclasses import dataclass
 import math
 import re
-from typing import Any, Dict, List, Optional, Set
-from scanner.rules import RULES, SecretRule, Severity
+from typing import Any
 
+from scanner.rules import RULES, Severity
 
 KEYWORD_PROXIMITY_REGEX = re.compile(
     r"(?i)\b[a-zA-Z0-9_-]*(?:password|passwd|secret|token|api[_-]?key|auth|bearer|credentials|private[_-]?key)\s*[:=]\s*(?:['\"]([^\s'\"]{16,})['\"]|([A-Za-z0-9+/=_-]{16,}))"
 )
 
-FALSE_POSITIVE_SUBSTRINGS: Set[str] = {
+FALSE_POSITIVE_SUBSTRINGS: set[str] = {
     "YOUR_KEY",
     "CHANGEME",
     "PLACEHOLDER",
@@ -64,13 +63,13 @@ class SecretScanner:
         upper = matched_text.upper()
         return any(fp in upper for fp in FALSE_POSITIVE_SUBSTRINGS)
 
-    def scan_content(self, text: str) -> List[Dict[str, Any]]:
+    def scan_content(self, text: str) -> list[dict[str, Any]]:
         """
         Scan text content for hardcoded secrets.
         Returns a list of detected findings with backward-compatible fields.
         """
-        findings: List[Dict[str, Any]] = []
-        seen_spans: Set[tuple[int, int]] = set()
+        findings: list[dict[str, Any]] = []
+        seen_spans: set[tuple[int, int]] = set()
 
         # 1. Signature Rule Scanning
         for rule in self.rule_catalog:

@@ -2,10 +2,9 @@
 Secret detection rules and signature patterns.
 """
 
+import re
 from dataclasses import dataclass
 from enum import Enum
-import re
-from typing import List
 
 
 class Severity(str, Enum):
@@ -24,7 +23,7 @@ class SecretRule:
     description: str
 
 
-RULES: List[SecretRule] = [
+RULES: list[SecretRule] = [
     SecretRule(
         id="SEC001",
         name="AWS Access Key",

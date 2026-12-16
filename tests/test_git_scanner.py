@@ -1,6 +1,4 @@
-import pytest
-from scanner.git_scanner import scan_unified_diff, scan_directory
-from scanner.engine import SecretScanner
+from scanner.git_scanner import scan_directory, scan_unified_diff
 
 
 def test_scan_unified_diff_detects_added_secret():

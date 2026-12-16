@@ -1,4 +1,5 @@
-from typing import Any, Dict, List
+from typing import Any
+
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
 
@@ -23,13 +24,13 @@ class DiffScanReq(BaseModel):
 
 
 @app.get("/healthz", tags=["Health"])
-def health_check() -> Dict[str, str]:
+def health_check() -> dict[str, str]:
     """Liveness probe endpoint."""
     return {"status": "healthy", "version": "0.2.0"}
 
 
 @app.post("/api/v1/scan", tags=["Scanner"])
-def scan(req: ScanReq) -> Dict[str, Any]:
+def scan(req: ScanReq) -> dict[str, Any]:
     """Scan raw content string for credentials and tokens."""
     findings = scanner.scan_content(req.content)
     return {
@@ -40,7 +41,7 @@ def scan(req: ScanReq) -> Dict[str, Any]:
 
 
 @app.post("/api/v1/scan/diff", tags=["Scanner"])
-def scan_diff(req: DiffScanReq) -> Dict[str, Any]:
+def scan_diff(req: DiffScanReq) -> dict[str, Any]:
     """Scan unified Git diff added lines for staged credentials."""
     findings = scan_unified_diff(req.diff, scanner=scanner)
     return {
@@ -51,7 +52,7 @@ def scan_diff(req: DiffScanReq) -> Dict[str, Any]:
 
 
 @app.get("/api/v1/rules", tags=["Rules"])
-def get_rules() -> Dict[str, Any]:
+def get_rules() -> dict[str, Any]:
     """List all supported signature rules and severities."""
     return {
         "rules": [

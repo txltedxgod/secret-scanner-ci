@@ -1,6 +1,4 @@
-import pytest
 from scanner.engine import SecretScanner, mask_secret
-from scanner.rules import Severity
 
 
 def test_secret_detection():

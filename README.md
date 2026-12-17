@@ -2,24 +2,48 @@
 
 [English](README.md) · [Українська](README.uk.md)
 
+[![CI](https://github.com/txltedxgod/secret-scanner-ci/actions/workflows/ci.yml/badge.svg)](https://github.com/txltedxgod/secret-scanner-ci/actions/workflows/ci.yml)
+![License: MIT](https://img.shields.io/badge/License-MIT-3DA639.svg)
+
 Regex and Shannon-entropy secret scanner library and **FastAPI** service for scanning raw text, unified Git diffs, and directories.
+
+## Highlights
+
+- **Focused Python codebase** — structured around `.ruff_cache/ (0.17.5, CACHEDIR.TAG)`.
+- **Automated verification** — includes local checks and GitHub Actions CI.
+- **HTTP API** — exposes `4` documented route(s) including `GET /healthz`.
 
 ---
 
-## Architecture & Endpoints
+## Architecture
 
-- **Scanner Engine (`scanner/engine.py`, `scanner/git_scanner.py`, `scanner/rules.py`)**: Python library matching API keys/tokens via regex patterns and entropy thresholds.
-- **HTTP API (`scanner/api.py`)**:
-  - `GET /healthz`
-  - `POST /api/v1/scan`
-  - `POST /api/v1/scan/diff`
-  - `GET /api/v1/rules`
+```mermaid
+flowchart LR
+    CLI[Client / HTTP] --> API[FastAPI / App Entrypoint]
+    API --> SVC[Core Logic & Storage]
+```
 
-## Quick Start
+## Project layout
+
+```text
+.ruff_cache/ (0.17.5, CACHEDIR.TAG)
+CONTRIBUTING.md
+Dockerfile
+Makefile
+SECURITY.md
+assets/ (demo.gif, demo.mp4)
+docker-compose.yml
+pyproject.toml
+requirements.txt
+scanner/ (__init__.py, api.py, engine.py, git_scanner.py...)
+tests/ (test_api.py, test_git_scanner.py, test_scanner.py)
+```
+
+## Quick start
 
 ```bash
 pip install -r requirements.txt
-uvicorn scanner.api:app --reload --host 0.0.0.0 --port 8000
+uvicorn scanner.api:app --host 0.0.0.0 --port 8000
 ```
 
 ### Docker Compose
@@ -28,7 +52,14 @@ uvicorn scanner.api:app --reload --host 0.0.0.0 --port 8000
 docker compose up --build
 ```
 
-## Testing & Linting
+## API endpoints
+
+- `GET /healthz`
+- `POST /api/v1/scan`
+- `POST /api/v1/scan/diff`
+- `GET /api/v1/rules`
+
+## Testing
 
 ```bash
 ruff check .
